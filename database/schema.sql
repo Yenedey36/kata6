@@ -13,4 +13,7 @@ INSERT INTO movies (id, title, genre, release_year, rating) VALUES
                                                                 (2, 'Interstellar', 'Sci-Fi', 2014, 8.7),
                                                                 (3, 'The Dark Knight', 'Action', 2008, 9.0),
                                                                 (4, 'Parasite', 'Thriller', 2019, 8.5),
-                                                                (5, 'Spirited Away', 'Animation', 2001, 8.6);
+                                                                (5, 'Spirited Away', 'Animation', 2001, 8.6),
+                                                                (6, 'Blade Runner 2049', 'Sci-Fi', 2017, 8.0),
+                                                                (7, 'Mad Max: Fury Road', 'Action', 2015, 8.1),
+                                                                (8, 'Your Name', 'Animation', 2016, 8.4);

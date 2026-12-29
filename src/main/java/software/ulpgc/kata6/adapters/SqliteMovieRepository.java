@@ -37,6 +37,31 @@ public class SqliteMovieRepository implements MovieRepository {
         }
     }
 
+    @Override
+    public List<Movie> findByGenre(String genre) {
+        String sql = """
+                SELECT id, title, genre, release_year, rating
+                FROM movies
+                WHERE LOWER(genre) = LOWER(?)
+                ORDER BY rating DESC, title ASC
+                """;
+        List<Movie> movies = new ArrayList<>();
+
+        try (Connection connection = DriverManager.getConnection(jdbcUrl);
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, genre);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                while (resultSet.next()) {
+                    movies.add(mapRow(resultSet));
+                }
+            }
+            return movies;
+        } catch (SQLException e) {
+            throw new RepositoryException("Error filtering movies by genre '" + genre + "': " + e.getMessage(), e);
+        }
+    }
+
     private Movie mapRow(ResultSet rs) throws SQLException {
         return new Movie(
                 rs.getInt("id"),
