@@ -23,12 +23,23 @@ public class MovieCatalogService {
         return repository.findByGenre(genre.trim());
     }
 
+    public List<Movie> getMoviesWithMinRating(double minRating) {
+        if (minRating < 0.0 || minRating > 10.0) {
+            throw new IllegalArgumentException("Minimum rating must be between 0.0 and 10.0");
+        }
+        return repository.findByMinRating(minRating);
+    }
+
     public String buildSummary() {
-        return formatMovies("All movies", repository.findAll());
+        return formatMovies("All movies", getAllMovies());
     }
 
     public String buildGenreSummary(String genre) {
         return formatMovies("Genre: " + genre, getMoviesByGenre(genre));
+    }
+
+    public String buildTopRatedSummary(double minRating) {
+        return formatMovies(String.format("Rating >= %.1f", minRating), getMoviesWithMinRating(minRating));
     }
 
     private String formatMovies(String header, List<Movie> movies) {

@@ -31,4 +31,13 @@ public class InMemoryMovieRepository implements MovieRepository {
                         .thenComparing(Movie::title))
                 .toList();
     }
+
+    @Override
+    public List<Movie> findByMinRating(double minRating) {
+        return movies.stream()
+                .filter(movie -> movie.rating() >= minRating)
+                .sorted(Comparator.comparingDouble(Movie::rating).reversed()
+                        .thenComparing(Movie::title))
+                .toList();
+    }
 }

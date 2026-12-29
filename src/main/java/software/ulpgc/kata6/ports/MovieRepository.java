@@ -7,4 +7,5 @@ import java.util.List;
 public interface MovieRepository {
     List<Movie> findAll();
     List<Movie> findByGenre(String genre);
+    List<Movie> findByMinRating(double minRating);
 }
